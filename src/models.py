@@ -249,12 +249,6 @@ class BaselineModels:
                         workers=1,  # Reduce the number of workers
                     )
 
-                    if 'X_test' in locals() and 'y_test' in locals():
-                        y_pred = self.models[model_name].predict(X_test)
-                        with h5py.File(f'filled_result_{model_name}.h5', 'w') as hf:
-                            hf.create_dataset('y_pred', data=y_pred)
-                            hf.create_dataset('y_true', data=y_test)
-
                     return self.models[model_name], history
 
         except Exception as e:
@@ -479,12 +473,6 @@ class EnhancedModels:
                             use_multiprocessing=False,
                             workers=1,
                         )
-
-                        if 'X_test' in locals() and 'y_test' in locals():
-                            y_pred = self.models[model_name].predict(X_test)
-                            with h5py.File(f'filled_result_{model_name}.h5', 'w') as hf:
-                                hf.create_dataset('y_pred', data=y_pred)
-                                hf.create_dataset('y_true', data=y_test)
 
                         logging.info(
                             f"After training - epochs value: {training_config['epochs']}"
