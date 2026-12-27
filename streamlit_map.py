@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import os
 from sklearn.preprocessing import MinMaxScaler
 import pydeck as pdk
 

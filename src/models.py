@@ -3,32 +3,22 @@ import tensorflow as tf
 import numpy as np
 import logging
 from tensorflow.keras.layers import (
-    LSTM,
     Dense,
     Dropout,
     BatchNormalization,
-    GRU,
     Conv1D,
-    MaxPooling1D,
     Input,
-    LayerNormalization,
     Add,
     MultiHeadAttention,
     GlobalAveragePooling1D,
-    Flatten,
     Activation,
     Concatenate,
 )
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.regularizers import l2
-import tensorflow.keras.optimizers.legacy as legacy_optimizers
 from . import config  # modify the import method
 import warnings
 from sklearn.metrics import r2_score
-from tqdm import tqdm
 from tensorflow.keras.callbacks import Callback
 from rich.progress import Progress, BarColumn, TextColumn, TimeElapsedColumn, TimeRemainingColumn
-import h5py
 from .utils import DataPreprocessor
 
 # Configure GPU
